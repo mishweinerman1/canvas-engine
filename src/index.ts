@@ -1,5 +1,7 @@
 import { CanvasEngine } from './core/CanvasEngine';
 import { TextLayer } from './layers/TextLayer';
+import { ShapeLayer, ShapeType } from './layers/ShapeLayer';
+import { ImageLayer } from './layers/ImageLayer';
 import { Vector2 } from './math/Vector2';
 
 // Export all public APIs
@@ -11,6 +13,7 @@ export * from './layers/Layer';
 export * from './layers/LayerManager';
 export * from './layers/ImageLayer';
 export * from './layers/TextLayer';
+export * from './layers/ShapeLayer';
 export * from './grid/GridSystem';
 export * from './math/Vector2';
 export * from './math/Matrix2D';
@@ -40,6 +43,116 @@ function initDemo() {
     },
   });
 
+  // Create shapes
+  // Rectangle with rounded corners
+  const rectangle = new ShapeLayer(ShapeType.RECTANGLE, 150, 100);
+  rectangle.position = new Vector2(600, 100);
+  rectangle.fillColor = '#e74c3c';
+  rectangle.strokeColor = '#c0392b';
+  rectangle.strokeWidth = 3;
+  rectangle.cornerRadius = 10;
+  rectangle.name = 'Rounded Rectangle';
+  engine.addLayer(rectangle);
+
+  // Circle
+  const circle = new ShapeLayer(ShapeType.CIRCLE, 120, 120);
+  circle.position = new Vector2(800, 100);
+  circle.fillColor = '#3498db';
+  circle.strokeColor = '#2980b9';
+  circle.strokeWidth = 3;
+  circle.name = 'Circle';
+  engine.addLayer(circle);
+
+  // Hexagon
+  const hexagon = new ShapeLayer(ShapeType.POLYGON, 100, 100);
+  hexagon.position = new Vector2(600, 250);
+  hexagon.fillColor = '#2ecc71';
+  hexagon.strokeColor = '#27ae60';
+  hexagon.strokeWidth = 3;
+  hexagon.sides = 6;
+  hexagon.name = 'Hexagon';
+  engine.addLayer(hexagon);
+
+  // Pentagon
+  const pentagon = new ShapeLayer(ShapeType.POLYGON, 100, 100);
+  pentagon.position = new Vector2(730, 250);
+  pentagon.fillColor = '#f39c12';
+  pentagon.strokeColor = '#e67e22';
+  pentagon.strokeWidth = 3;
+  pentagon.sides = 5;
+  pentagon.name = 'Pentagon';
+  engine.addLayer(pentagon);
+
+  // Star (octagon)
+  const star = new ShapeLayer(ShapeType.POLYGON, 100, 100);
+  star.position = new Vector2(860, 250);
+  star.fillColor = '#9b59b6';
+  star.strokeColor = '#8e44ad';
+  star.strokeWidth = 3;
+  star.sides = 8;
+  star.name = 'Octagon';
+  engine.addLayer(star);
+
+  // Ellipse
+  const ellipse = new ShapeLayer(ShapeType.ELLIPSE, 180, 80);
+  ellipse.position = new Vector2(600, 380);
+  ellipse.fillColor = '#1abc9c';
+  ellipse.strokeColor = '#16a085';
+  ellipse.strokeWidth = 3;
+  ellipse.name = 'Ellipse';
+  engine.addLayer(ellipse);
+
+  // Square (no fill, just stroke)
+  const square = new ShapeLayer(ShapeType.RECTANGLE, 100, 100);
+  square.position = new Vector2(820, 380);
+  square.fillColor = null;
+  square.strokeColor = '#ecf0f1';
+  square.strokeWidth = 4;
+  square.name = 'Square Outline';
+  engine.addLayer(square);
+
+  // Create a sample image layer (placeholder using data URL)
+  const imageLayer = new ImageLayer(undefined, 'Sample Image');
+  imageLayer.position = new Vector2(600, 520);
+
+  // Create a simple gradient image as a placeholder
+  const createPlaceholderImage = (): Promise<string> => {
+    return new Promise((resolve) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 200;
+      canvas.height = 150;
+      const ctx = canvas.getContext('2d');
+
+      if (ctx) {
+        // Create gradient
+        const gradient = ctx.createLinearGradient(0, 0, 200, 150);
+        gradient.addColorStop(0, '#FF6B6B');
+        gradient.addColorStop(0.5, '#4ECDC4');
+        gradient.addColorStop(1, '#45B7D1');
+
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 200, 150);
+
+        // Add some text
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 24px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Image Layer', 100, 75);
+      }
+
+      resolve(canvas.toDataURL());
+    });
+  };
+
+  createPlaceholderImage().then((dataUrl) => {
+    imageLayer.loadImage(dataUrl).then(() => {
+      console.log('Image loaded successfully');
+    }).catch(console.error);
+  });
+
+  engine.addLayer(imageLayer);
+
   // Create a welcome text layer
   const welcomeText = new TextLayer(undefined, 'Welcome', 'Welcome to Canvas Engine!');
   welcomeText.position = new Vector2(100, 100);
@@ -52,13 +165,20 @@ function initDemo() {
   const instructionText = new TextLayer(
     undefined,
     'Instructions',
-    'Try these interactions:\n• Mouse wheel to zoom\n• Space + drag to pan\n• Click to select layers\n• G to toggle grid'
+    'Mouse wheel: Zoom • Space + drag: Pan\nClick to select • Shift+click: Multi-select\nG: Toggle grid • F: Fit to view • R: Reset'
   );
-  instructionText.position = new Vector2(100, 200);
-  instructionText.fontSize = 18;
+  instructionText.position = new Vector2(100, 180);
+  instructionText.fontSize = 16;
   instructionText.color = '#aaaaaa';
-  instructionText.lineHeight = 1.6;
+  instructionText.lineHeight = 1.8;
   engine.addLayer(instructionText);
+
+  // Add a text label for shapes
+  const shapesLabel = new TextLayer(undefined, 'Shapes Label', 'Shapes & Images →');
+  shapesLabel.position = new Vector2(100, 320);
+  shapesLabel.fontSize = 24;
+  shapesLabel.color = '#95a5a6';
+  engine.addLayer(shapesLabel);
 
   // Setup keyboard shortcuts
   const viewport = engine.getViewport();

@@ -22,3 +22,8 @@ export {
   type FontStyle,
   type TextLayerProperties,
 } from './TextLayer';
+export {
+  ShapeLayer,
+  ShapeType,
+  type ShapeLayerProperties,
+} from './ShapeLayer';
