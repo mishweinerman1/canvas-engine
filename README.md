@@ -81,30 +81,50 @@ canvas-engine/
 - **<100ms** layer selection response
 - Support **1000+ layers** without degradation
 
-## Keyboard Shortcuts
+## Demo
 
-- `Space + Drag`: Pan canvas
-- `Ctrl/Cmd + Scroll`: Zoom in/out
+The project includes an interactive demo that showcases the core features. Run `npm run dev` and open [http://localhost:3000](http://localhost:3000) to try it.
+
+### Demo Controls
+
+**Mouse:**
+- **Mouse Wheel**: Zoom in/out
+- **Left Click**: Select layers
+- **Shift + Click**: Add to selection
+- **Space + Drag**: Pan the canvas
+- **Middle Mouse + Drag**: Pan the canvas
+
+**Keyboard:**
+- **G**: Toggle grid visibility
+- **R**: Reset viewport to default
+- **F**: Fit all layers in view
+- **0**: Reset zoom to 100%
+- **Delete/Backspace**: Delete selected layers
+
+## Keyboard Shortcuts (Planned)
+
+Additional shortcuts to be implemented:
 - `Ctrl/Cmd + A`: Select all layers
-- `Delete`: Remove selected layers
 - `Ctrl/Cmd + D`: Duplicate selected layers
 - `Arrow keys`: Nudge selected layers
-- `G`: Toggle grid visibility
 
 ## Development Roadmap
 
 - [x] Project setup
-- [ ] Math utilities (Vector2, Matrix2D, Geometry)
-- [ ] Viewport system with zoom/pan
-- [ ] Base layer system
-- [ ] Canvas renderer
-- [ ] Grid system
-- [ ] Image layer with editing
-- [ ] Text layer with typography
-- [ ] Tool system
-- [ ] Event system
-- [ ] UI components
-- [ ] Performance optimizations
+- [x] Math utilities (Vector2, Matrix2D, Geometry)
+- [x] Viewport system with zoom/pan
+- [x] Base layer system
+- [x] Canvas renderer with viewport culling
+- [x] Grid system with snap-to-grid
+- [x] Image layer with editing
+- [x] Text layer with typography
+- [x] Event system for state changes
+- [x] Layer manager with selection
+- [x] Interactive demo with controls
+- [ ] Tool system (SelectTool, PanTool, ZoomTool)
+- [ ] UI components (LayerPanel, Toolbar, PropertiesPanel)
+- [ ] Shape layers (rectangles, circles, paths)
+- [ ] Advanced performance optimizations
 
 ## Future Enhancements
 
