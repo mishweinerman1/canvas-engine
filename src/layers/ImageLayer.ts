@@ -1,6 +1,6 @@
 import { Layer, LayerType, LayerProperties } from './Layer';
 import { Vector2 } from '../math/Vector2';
-import { BoundingBox, Geometry } from '../math/Geometry';
+import { BoundingBox } from '../math/Geometry';
 import { Viewport } from '../core/Viewport';
 
 /**
@@ -258,7 +258,7 @@ export class ImageLayer extends Layer {
   /**
    * Render the image
    */
-  protected renderContent(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+  protected renderContent(ctx: CanvasRenderingContext2D, _viewport: Viewport): void {
     if (!this._image) return;
 
     const { width, height } = this.getDisplayDimensions();

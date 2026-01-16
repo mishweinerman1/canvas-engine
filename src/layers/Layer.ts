@@ -241,7 +241,7 @@ export abstract class Layer {
   /**
    * Update the layer cache
    */
-  private _updateCache(ctx: CanvasRenderingContext2D): void {
+  private _updateCache(_ctx: CanvasRenderingContext2D): void {
     const bounds = this.getBounds();
 
     if (!this._cacheCanvas) {

@@ -283,7 +283,7 @@ export class TextLayer extends Layer {
   /**
    * Render the text
    */
-  protected renderContent(ctx: CanvasRenderingContext2D, viewport: Viewport): void {
+  protected renderContent(ctx: CanvasRenderingContext2D, _viewport: Viewport): void {
     // Set font properties
     ctx.font = this._buildFontString();
     ctx.fillStyle = this.color;
